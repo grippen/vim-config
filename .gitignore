@@ -7,7 +7,10 @@
 /.stversions
 /lua/config/
 /lua/lsp/
-/lua/plugins/
+/lua/plugins/**
+!/lua/plugins/extras/
+!/lua/plugins/extras/colorscheme/
+!/lua/plugins/extras/colorscheme/rose-pine.lua
 /lua/plugins.lua
 /rafi.json
 /.tests/
