@@ -397,36 +397,6 @@ local function build_opts()
 		})
 	end
 
-	-- Show code structure in statusline.
-	-- Allow it to be overridden for some buffer types (see autocmds).
-	local has_trouble = false
-	if vim.g.trouble_lualine and pack.has('trouble.nvim') then
-		if require('rafi.config').enabled('editor.trouble') then
-			-- statusline() loads Trouble's modes, so configure it first.
-			has_trouble = pcall(require('rafi.util.trouble').load)
-		else
-			has_trouble =
-				pcall(vim.pack.add, { 'https://github.com/folke/trouble.nvim' })
-		end
-	end
-	if has_trouble then
-		local trouble = require('trouble')
-		local symbols = trouble.statusline({
-			mode = 'symbols',
-			groups = {},
-			title = false,
-			filter = { range = true },
-			format = '{kind_icon}{symbol.name:Normal}',
-			hl_group = 'lualine_c_normal',
-		})
-		table.insert(opts.sections.lualine_c, {
-			symbols and symbols.get,
-			cond = function()
-				return vim.b.trouble_lualine ~= false and symbols.has()
-			end,
-		})
-	end
-
 	require('rafi.util.lualine').apply(opts)
 	return opts
 end
